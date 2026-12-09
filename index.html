@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OpenNeuroOnc — TRAMs Contrast-Clearance, Molecular DS-GPA &amp; 5-ALA RANO-Resect PWA</title>
+  <meta
+    name="description"
+    content="Zero-build, zero-PHI, offline-first GitHub Pages PWA for TRAMs contrast-clearance MRI subtraction &amp; stereotactic biopsy targeting, Molecular DS-GPA &amp; Brain Metastasis Velocity, multi-target SRS V12Gy planning, 5-ALA PpIX ratiometric margin classification, brain-shift compensation, and WHO CNS5 RANO-Resect assessment."
+  />
+  <meta name="author" content="Dr Prajwal Ghimire" />
+  <meta name="theme-color" content="#070d18" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-workspace">Skip to main workspace</a>
+
+  <!-- Persistent Suite Ribbon (.prazg-suite-bar) -->
+  <nav id="suite-bar" class="prazg-suite-bar no-print" aria-label="PrazG Open-Science Suite Navigation">
+    <div class="suite-bar-inner">
+      <a href="https://prazg.github.io/" class="suite-brand" target="_blank" rel="noopener noreferrer">
+        <span class="suite-brand-dot" aria-hidden="true"></span>
+        <span>prazg.github.io <span class="suite-brand-sub">· Central Observatory</span></span>
+      </a>
+
+      <div class="suite-nav-links">
+        <a class="suite-nav-link" href="https://prazg.github.io/open-awake-map/" target="_blank" rel="noopener noreferrer">OpenAwakeMap</a>
+        <a class="suite-nav-link" href="https://prazg.github.io/open-cranio-plan/" target="_blank" rel="noopener noreferrer">OpenCranioPlan</a>
+        <a class="suite-nav-link" href="https://prazg.github.io/open-neurophys/" target="_blank" rel="noopener noreferrer">OpenNeuroPhys</a>
+        <a class="suite-nav-link" href="https://prazg.github.io/neurocorridor-3d/" target="_blank" rel="noopener noreferrer">NeuroCorridor-3D</a>
+        <a class="suite-nav-link" href="https://prazg.github.io/cns5-audit/" target="_blank" rel="noopener noreferrer">CNS5-Audit</a>
+        <a class="suite-nav-link" href="#references-section">Evidence (6 PMIDs)</a>
+      </div>
+
+      <div class="suite-bar-actions">
+        <span class="suite-samd-pill" title="Research &amp; Educational Software — Not a Medical Device">Non-SaMD · Zero-PHI</span>
+        <button
+          type="button"
+          id="theme-toggle"
+          class="theme-toggle-btn"
+          aria-pressed="false"
+          aria-label="Switch to light ivory-slate theme"
+        >
+          <span id="theme-toggle-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.5" />
+              <line x1="12" y1="2" x2="12" y2="4.5" />
+              <line x1="12" y1="19.5" x2="12" y2="22" />
+              <line x1="4.9" y1="4.9" x2="6.7" y2="6.7" />
+              <line x1="17.3" y1="17.3" x2="19.1" y2="19.1" />
+              <line x1="2" y1="12" x2="4.5" y2="12" />
+              <line x1="19.5" y1="12" x2="22" y2="12" />
+              <line x1="4.9" y1="19.1" x2="6.7" y2="17.3" />
+              <line x1="17.3" y1="6.7" x2="19.1" y2="4.9" />
+            </svg>
+          </span>
+          <span id="theme-toggle-label">Light Theme</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Masthead -->
+  <header class="hero-header no-print">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-overline">Open-Access Surgical Neuro-Oncology &amp; Radiosurgery Co-Pilot PWA</div>
+        <h1 class="hero-title">OpenNeuroOnc — TRAMs Clearance, Molecular DS-GPA &amp; 5-ALA RANO-Resect</h1>
+        <p class="hero-subtitle">
+          100% browser-local neuro-oncology workstation: <strong>TRAMs</strong> (5 min vs. 60–75 min) contrast-clearance MRI subtraction &amp; stereotactic biopsy targeting, <strong>Molecular DS-GPA</strong> &amp; <strong>BMV</strong> with multi-target <strong>SRS V12Gy</strong> dose-bridging physics, and <strong>5-ALA PpIX</strong> ratiometric classification with CSF brain-shift compensation &amp; <strong>WHO CNS5 RANO-Resect</strong> grading.
+        </p>
+      </div>
+
+      <div class="case-bar-card">
+        <div class="case-bar-row">
+          <div class="field-group">
+            <label for="case-id-input" class="field-label">De-Identified Case ID (Zero-PHI — Never Enter Patient Name)</label>
+            <input id="case-id-input" class="input-control" type="text" value="NEUROONC-2026-01" autocomplete="off" spellcheck="false" />
+          </div>
+          <button type="button" id="print-report-btn" class="btn-primary">Print OR/MDT Card</button>
+        </div>
+        <div class="btn-row">
+          <button type="button" id="export-summary-json-btn" class="btn-secondary">Export MDT JSON</button>
+          <span class="badge badge--emerald">Zero-PHI Local Only</span>
+          <span class="badge badge--cyan">Offline PWA</span>
+          <span class="badge badge--amber">Shortcuts: Keys 1–3</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Workspace Tabs Bar -->
+  <nav class="tabs-nav no-print" aria-label="OpenNeuroOnc Modules">
+    <div class="container">
+      <div class="tabs-list" role="tablist">
+        <button type="button" id="tab-btn-1" class="tab-btn" role="tab" aria-selected="true" aria-controls="tab-panel-1" data-tab="1">
+          <span class="tab-num">01</span><span>TRAMs Contrast Clearance &amp; Biopsy</span>
+        </button>
+        <button type="button" id="tab-btn-2" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-panel-2" data-tab="2">
+          <span class="tab-num">02</span><span>Molecular DS-GPA, BMV &amp; SRS V12Gy</span>
+        </button>
+        <button type="button" id="tab-btn-3" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-panel-3" data-tab="3">
+          <span class="tab-num">03</span><span>5-ALA PpIX, Brain-Shift &amp; RANO-Resect</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Workspace -->
+  <main id="main-workspace" class="no-print">
+    <div class="container">
+      <!-- TAB 1: TRAMs Contrast-Clearance Radiation Necrosis vs. Progression &amp; Biopsy Targeter -->
+      <section id="tab-panel-1" class="tab-panel stack-md" role="tabpanel" aria-labelledby="tab-btn-1">
+        <div class="section-card stack-sm">
+          <h2>Synthetic Post-RT GBM &amp; Metastasis TRAMs Phantoms (Zach 2015, PMID 25452395)</h2>
+          <div id="trams-phantom-grid" class="preset-chip-grid" role="group" aria-label="TRAMs synthetic clinical phantoms"></div>
+          <p id="trams-phantom-context" style="margin:0; font-size:0.88rem; color:var(--text-secondary);"></p>
+        </div>
+
+        <div class="grid-asymmetric">
+          <div class="section-card stack-sm">
+            <div class="btn-row" style="justify-content:space-between;">
+              <h3 style="margin:0;">Synchronized Early (5 min) vs. Delayed (60–75 min) Subtraction &amp; Biopsy Picker</h3>
+              <button type="button" id="trams-snap-blue-btn" class="btn-secondary">Snap to Optimal Blue Rim</button>
+            </div>
+
+            <div class="legend-strip">
+              <span><span class="legend-swatch" style="background:#38bdf8;"></span>Blue Washout (Viable Tumor, ΔT1 &lt; 0)</span>
+              <span><span class="legend-swatch" style="background:#fb7185;"></span>Red Pooling (Radiation Necrosis, ΔT1 &gt; 0)</span>
+              <span><span class="legend-swatch" style="background:#10b981; border-radius:999px;"></span>Green Ring: Optimal Blue Biopsy Target</span>
+              <span><span class="legend-swatch" style="background:#f59e0b;"></span>Amber Crosshair: Click Any Slice to Sample</span>
+            </div>
+
+            <div class="canvas-frame">
+              <canvas id="trams-canvas" class="canvas-interactive" width="840" height="310" aria-label="TRAMs Early vs Delayed MRI Subtraction and Stereotactic Biopsy Map"></canvas>
+            </div>
+
+            <div class="kpi-strip">
+              <div class="kpi-tile">
+                <div class="kpi-tile-label">Blue Washout (Tumor)</div>
+                <div id="trams-blue-pct-val" class="kpi-tile-val">0%</div>
+              </div>
+              <div class="kpi-tile">
+                <div class="kpi-tile-label">Red Pooling (Necrosis)</div>
+                <div id="trams-red-pct-val" class="kpi-tile-val">0%</div>
+              </div>
+              <div class="kpi-tile">
+                <div class="kpi-tile-label">T1/T2 Lesion Quotient</div>
+                <div id="trams-lq-val" class="kpi-tile-val">0.68</div>
+              </div>
+              <div class="kpi-tile">
+                <div class="kpi-tile-label">Optimal Target (mm)</div>
+                <div id="trams-best-mm-val" class="kpi-tile-val">0, 0</div>
+              </div>
+            </div>
+
+            <div id="trams-biopsy-readout" class="alert-box"></div>
+          </div>
+
+          <div class="stack-md">
+            <div class="section-card stack-sm">
+              <h3>Local Zero-PHI Slice / Image / JSON Loader</h3>
+              <div class="field-group">
+                <label for="trams-early-img-input" class="field-label">Early T1+C Image (5 min, PNG/JPG)</label>
+                <input id="trams-early-img-input" class="input-control" type="file" accept="image/*" />
+              </div>
+              <div class="field-group">
+                <label for="trams-delayed-img-input" class="field-label">Delayed T1+C Image (60–75 min, PNG/JPG)</label>
+                <input id="trams-delayed-img-input" class="input-control" type="file" accept="image/*" />
+              </div>
+              <div class="field-group">
+                <label for="trams-json-input" class="field-label">Or Paired Slice JSON (width, height, early, delayed)</label>
+                <input id="trams-json-input" class="input-control" type="file" accept=".json,application/json" />
+              </div>
+              <div class="btn-row">
+                <button type="button" id="trams-download-json-btn" class="btn-secondary">Download Active Slice JSON</button>
+              </div>
+            </div>
+
+            <div class="section-card stack-sm">
+              <h3>Subtraction, Lesion Quotient &amp; Steroid Adjustment</h3>
+              <div class="field-group">
+                <label for="trams-delta-range" class="field-label">Washout/Pooling ΔT1 Threshold (<span id="trams-delta-label">0.09</span>)</label>
+                <input id="trams-delta-range" class="range-control" type="range" min="0.03" max="0.22" step="0.01" value="0.09" />
+              </div>
+              <div class="grid-2">
+                <div class="field-group">
+                  <label for="trams-lq-input" class="field-label">T1/T2 Lesion Quotient (LQ)</label>
+                  <input id="trams-lq-input" class="input-control" type="number" min="0.05" max="1.50" step="0.02" value="0.68" />
+                </div>
+                <div class="field-group">
+                  <label for="trams-dex-input" class="field-label">Dexamethasone (mg/day)</label>
+                  <input id="trams-dex-input" class="input-control" type="number" min="0" max="24" step="1" value="4" />
+                </div>
+              </div>
+              <div class="grid-3">
+                <div class="field-group">
+                  <label for="trams-taper-select" class="field-label">Steroid Trajectory</label>
+                  <select id="trams-taper-select" class="select-control">
+                    <option value="stable">Stable Dose</option>
+                    <option value="tapering_down">Tapering Down</option>
+                    <option value="initiated_up">Recently Escalated</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="trams-reg-dx" class="field-label">Reg. Offset X (px)</label>
+                  <input id="trams-reg-dx" class="input-control" type="number" min="-8" max="8" step="1" value="0" />
+                </div>
+                <div class="field-group">
+                  <label for="trams-reg-dy" class="field-label">Reg. Offset Y (px)</label>
+                  <input id="trams-reg-dy" class="input-control" type="number" min="-8" max="8" step="1" value="0" />
+                </div>
+              </div>
+
+              <div id="trams-classification-alert" class="alert-box"></div>
+              <div id="trams-steroid-alert" class="alert-box"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: Molecular DS-GPA, BMV &amp; Multi-Target SRS V12Gy Planner -->
+      <section id="tab-panel-2" class="tab-panel stack-md" role="tabpanel" aria-labelledby="tab-btn-2" hidden>
+        <div class="grid-2">
+          <!-- Molecular DS-GPA &amp; BMV -->
+          <div class="section-card stack-sm">
+            <h2>Molecular DS-GPA (Sperduto 2020, PMID 32931399) &amp; BMV</h2>
+            <div class="grid-2">
+              <div class="field-group">
+                <label for="gpa-cohort-select" class="field-label">Primary Tumor Cohort</label>
+                <select id="gpa-cohort-select" class="select-control"></select>
+              </div>
+              <div class="field-group">
+                <label for="gpa-kps-select" class="field-label">Karnofsky Performance Status (KPS)</label>
+                <select id="gpa-kps-select" class="select-control">
+                  <option value="95">90–100</option>
+                  <option value="80">80</option>
+                  <option value="70">70</option>
+                  <option value="60">&lt;= 60</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid-3">
+              <div class="field-group">
+                <label for="gpa-age-input" class="field-label">Age (Years)</label>
+                <input id="gpa-age-input" class="input-control" type="number" min="18" max="95" step="1" value="61" />
+              </div>
+              <div class="field-group">
+                <label for="gpa-ecm-select" class="field-label">Extracranial Mets (ECM)</label>
+                <select id="gpa-ecm-select" class="select-control">
+                  <option value="absent">Absent</option>
+                  <option value="present">Present</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="gpa-bms-input" class="field-label">Brain Mets Count</label>
+                <input id="gpa-bms-input" class="input-control" type="number" min="1" max="30" step="1" value="4" />
+              </div>
+            </div>
+
+            <div class="grid-3">
+              <div class="field-group">
+                <label for="gpa-pdl1-select" class="field-label">Lung PD-L1 Status</label>
+                <select id="gpa-pdl1-select" class="select-control">
+                  <option value="positive">Positive (&gt;= 1%)</option>
+                  <option value="negative">Negative / Unknown</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="gpa-hgb-input" class="field-label">Renal Hemoglobin (g/dL)</label>
+                <input id="gpa-hgb-input" class="input-control" type="number" min="6.0" max="18.0" step="0.2" value="13.2" />
+              </div>
+              <div class="stack-sm" style="gap:0.35rem; align-content:end;">
+                <label class="check-toggle"><input id="gpa-egfr-check" type="checkbox" checked /> EGFR Mutated (+)</label>
+                <label class="check-toggle"><input id="gpa-alk-check" type="checkbox" /> ALK Rearranged (+)</label>
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <label class="check-toggle"><input id="gpa-braf-check" type="checkbox" /> Melanoma BRAF (+)</label>
+              <label class="check-toggle"><input id="gpa-her2-check" type="checkbox" /> Breast HER2 (+)</label>
+              <label class="check-toggle"><input id="gpa-er-check" type="checkbox" /> Breast ER (+)</label>
+              <label class="check-toggle"><input id="gpa-pr-check" type="checkbox" /> Breast PR (+)</label>
+            </div>
+
+            <div class="kpi-strip" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
+              <div class="kpi-tile">
+                <div class="kpi-tile-label">Molecular DS-GPA Score</div>
+                <div id="gpa-score-val" class="kpi-tile-val">3.5 / 4.0</div>
+              </div>
+              <div class="kpi-tile">
+                <div class="kpi-tile-label">Prognostic Tier</div>
+                <div id="gpa-tier-badge" class="kpi-tile-val" style="font-size:0.9rem;">GPA 3.5–4.0</div>
+              </div>
+            </div>
+
+            <div id="gpa-os-alert" class="alert-box"></div>
+
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Prognostic Factor</th><th>Patient Value</th><th>DS-GPA Pts</th></tr>
+                </thead>
+                <tbody id="gpa-breakdown-body"></tbody>
+              </table>
+            </div>
+
+            <hr style="border:0; border-top:1px solid var(--border-subtle); width:100%;" />
+
+            <h3>Brain Metastasis Velocity (BMV — Salvage SRS vs. HA-WBRT)</h3>
+            <div class="grid-3">
+              <div class="field-group">
+                <label for="bmv-new-mets-input" class="field-label">New Brain Mets Since SRS</label>
+                <input id="bmv-new-mets-input" class="input-control" type="number" min="0" max="40" step="1" value="3" />
+              </div>
+              <div class="field-group">
+                <label for="bmv-months-input" class="field-label">Months Since Initial SRS</label>
+                <input id="bmv-months-input" class="input-control" type="number" min="0.5" max="120" step="0.5" value="12" />
+              </div>
+              <div class="kpi-tile">
+                <div class="kpi-tile-label">BMV Rate</div>
+                <div id="bmv-val-display" class="kpi-tile-val">3.00 /yr</div>
+              </div>
+            </div>
+            <div id="bmv-risk-alert" class="alert-box"></div>
+          </div>
+
+          <!-- Multi-Target SRS V12Gy &amp; 3D Centroid Canvas -->
+          <div class="section-card stack-sm">
+            <h2>Multi-Target 3D Centroid Canvas &amp; Cumulative V12Gy Planner</h2>
+            <div id="srs-preset-grid" class="preset-chip-grid" role="group" aria-label="SRS Multi-Lesion Presets"></div>
+
+            <div class="grid-3">
+              <div class="field-group">
+                <label for="srs-yaw-range" class="field-label">3D Azimuth Yaw (deg)</label>
+                <input id="srs-yaw-range" class="range-control" type="range" min="-180" max="180" step="5" value="28" />
+              </div>
+              <div class="field-group">
+                <label for="srs-pitch-range" class="field-label">3D Elevation Pitch (deg)</label>
+                <input id="srs-pitch-range" class="range-control" type="range" min="-70" max="70" step="5" value="22" />
+              </div>
+              <div class="field-group">
+                <label for="srs-fx-select" class="field-label">Radiosurgery Schedule</label>
+                <select id="srs-fx-select" class="select-control">
+                  <option value="1">1 Fraction (Single-Fx SRS)</option>
+                  <option value="3">3 Fractions (27 Gy / 3 fx fSRS)</option>
+                  <option value="5">5 Fractions (30 Gy / 5 fx fSRS)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="btn-row" style="justify-content:space-between;">
+              <label class="check-toggle"><input id="srs-click-add-check" type="checkbox" /> Click 3D Canvas to Place New Metastasis</label>
+              <button type="button" id="srs-reset-lesions-btn" class="btn-secondary">Reload Preset Lesions</button>
+            </div>
+
+            <div class="canvas-frame">
+              <canvas id="mets-3d-canvas" class="canvas-interactive" width="760" height="340" aria-label="Interactive 3D Cranial Multi-Target SRS V12Gy Centroid Map"></canvas>
+            </div>
+
+            <div class="kpi-strip">
+              <div class="kpi-tile">
+                <div class="kpi-tile-label">Targets</div>
+                <div id="srs-count-val" class="kpi-tile-val">4</div>
+              </div>
+              <div class="kpi-tile">
+                <div class="kpi-tile-label">Total GTV</div>
+                <div id="srs-gtv-val" class="kpi-tile-val">0 cm³</div>
+              </div>
+              <div class="kpi-tile">
+                <div class="kpi-tile-label">Net V12Gy Brain</div>
+                <div id="srs-v12-val" class="kpi-tile-val">0 cm³</div>
+              </div>
+              <div class="kpi-tile">
+                <div class="kpi-tile-label">Bridging Pairs</div>
+                <div id="srs-bridge-val" class="kpi-tile-val">0</div>
+              </div>
+            </div>
+
+            <div id="srs-plan-alert" class="alert-box"></div>
+
+            <div class="grid-3">
+              <div class="field-group">
+                <label for="srs-lesion-label" class="field-label">Lesion Location Label</label>
+                <input id="srs-lesion-label" class="input-control" type="text" value="L Temporal Pole" />
+              </div>
+              <div class="field-group">
+                <label for="srs-lesion-diam" class="field-label">Diameter (mm)</label>
+                <input id="srs-lesion-diam" class="input-control" type="number" min="4" max="55" step="1" value="18" />
+              </div>
+              <div class="field-group">
+                <label for="srs-lesion-rx" class="field-label">Prescription Dose (Gy)</label>
+                <input id="srs-lesion-rx" class="input-control" type="number" min="12" max="24" step="1" value="20" />
+              </div>
+            </div>
+            <div class="grid-3">
+              <div class="field-group">
+                <label for="srs-lesion-x" class="field-label">Centroid X (mm, L-/R+)</label>
+                <input id="srs-lesion-x" class="input-control" type="number" min="-65" max="65" step="2" value="-40" />
+              </div>
+              <div class="field-group">
+                <label for="srs-lesion-y" class="field-label">Centroid Y (mm, P-/A+)</label>
+                <input id="srs-lesion-y" class="input-control" type="number" min="-80" max="80" step="2" value="16" />
+              </div>
+              <div class="field-group">
+                <label for="srs-lesion-z" class="field-label">Centroid Z (mm, I-/S+)</label>
+                <input id="srs-lesion-z" class="input-control" type="number" min="-45" max="60" step="2" value="10" />
+              </div>
+            </div>
+            <div class="btn-row" style="justify-content:space-between;">
+              <div class="btn-row">
+                <div class="field-group" style="width:150px;">
+                  <label for="srs-lesion-edema" class="field-label">Midline Shift / Edema (mm)</label>
+                  <input id="srs-lesion-edema" class="input-control" type="number" min="0" max="20" step="1" value="1" />
+                </div>
+                <label class="check-toggle" style="margin-top:1.1rem;"><input id="srs-lesion-pfossa" type="checkbox" /> Posterior Fossa</label>
+              </div>
+              <button type="button" id="srs-add-lesion-btn" class="btn-primary">Add Metastasis Target</button>
+            </div>
+
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>ID &amp; Site</th><th>Coords (mm)</th><th>Diam / Rx</th><th>V12Gy Brain</th><th>Flag</th><th>Action</th></tr>
+                </thead>
+                <tbody id="srs-lesion-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: 5-ALA PpIX Ratiometric Fluorescence, Brain-Shift &amp; RANO-Resect -->
+      <section id="tab-panel-3" class="tab-panel stack-md" role="tabpanel" aria-labelledby="tab-btn-3" hidden>
+        <div class="section-card stack-sm">
+          <h2>5-ALA PpIX Ratiometric Fluorescence Classifier (Stummer 2006, PMID 16648043)</h2>
+          <div id="ppix-phantom-grid" class="preset-chip-grid" role="group" aria-label="5-ALA surgical cavity phantoms"></div>
+          <p id="ppix-phantom-note" style="margin:0; font-size:0.88rem; color:var(--text-secondary);"></p>
+
+          <div class="grid-3">
+            <div class="field-group">
+              <label for="ppix-file-input" class="field-label">Upload Local 405 nm Surgical Microscope Frame (Zero-PHI)</label>
+              <input id="ppix-file-input" class="input-control" type="file" accept="image/*" />
+            </div>
+            <div class="field-group">
+              <label for="ppix-strong-cutoff" class="field-label">Strong Core R/B Cutoff (<span id="ppix-strong-label">2.10</span>)</label>
+              <input id="ppix-strong-cutoff" class="range-control" type="range" min="1.5" max="3.2" step="0.05" value="2.10" />
+            </div>
+            <div class="field-group">
+              <label for="ppix-pink-cutoff" class="field-label">Vague Pink Margin R/B Cutoff (<span id="ppix-pink-label">1.15</span>)</label>
+              <input id="ppix-pink-cutoff" class="range-control" type="range" min="0.95" max="1.8" step="0.05" value="1.15" />
+            </div>
+          </div>
+
+          <div class="legend-strip">
+            <span><span class="legend-swatch" style="background:#f43f5e;"></span>Strong Lava-Red Core (Solid Tumor)</span>
+            <span><span class="legend-swatch" style="background:#f4a2b9;"></span>Vague Pink Infiltrative Margin</span>
+            <span><span class="legend-swatch" style="background:#1e4080;"></span>Non-Fluorescent Parenchyma</span>
+            <span><span class="legend-swatch" style="background:#f59e0b;"></span>Blood / Shadow Quenching (Suction Needed)</span>
+          </div>
+
+          <div class="canvas-frame">
+            <canvas id="ppix-canvas" class="canvas-interactive" width="820" height="380" aria-label="5-ALA 405 nm Microscope Image and PpIX Ratiometric Margin Map"></canvas>
+          </div>
+
+          <div class="kpi-strip">
+            <div class="kpi-tile">
+              <div class="kpi-tile-label">Strong PpIX Core</div>
+              <div id="ppix-strong-val" class="kpi-tile-val">0%</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-tile-label">Vague Pink Margin</div>
+              <div id="ppix-pink-val" class="kpi-tile-val">0%</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-tile-label">Non-Fluorescent</div>
+              <div id="ppix-normal-val" class="kpi-tile-val">0%</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-tile-label">Blood / Quenched</div>
+              <div id="ppix-quench-val" class="kpi-tile-val">0%</div>
+            </div>
+          </div>
+
+          <div id="ppix-guidance-alert" class="alert-box"></div>
+          <div id="ppix-pixel-readout" class="code-summary">Click anywhere on the 405 nm cavity or ratiometric map to sample exact local RGB &amp; R/B PpIX fluorescence ratio.</div>
+        </div>
+
+        <div class="grid-2">
+          <!-- CSF / Gravity Brain-Shift Vector Compensator -->
+          <div class="section-card stack-sm">
+            <h3>CSF &amp; Gravity Brain-Shift Vector Compensator (mm)</h3>
+            <div class="grid-3">
+              <div class="field-group">
+                <label for="shift-gravity-select" class="field-label">Craniotomy Gravity Vector</label>
+                <select id="shift-gravity-select" class="select-control">
+                  <option value="vertex_supine">Supine Vertex (Gravity Posterior)</option>
+                  <option value="lateral_left">Left Lateral Decubitus</option>
+                  <option value="lateral_right">Right Lateral Decubitus</option>
+                  <option value="park_bench">Park-Bench / Semi-Sitting</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="shift-csf-input" class="field-label">CSF / Cistern Drainage (mL)</label>
+                <input id="shift-csf-input" class="input-control" type="number" min="0" max="80" step="2" value="25" />
+              </div>
+              <div class="field-group">
+                <label for="shift-depth-input" class="field-label">Cavity Depth (mm)</label>
+                <input id="shift-depth-input" class="input-control" type="number" min="5" max="85" step="5" value="40" />
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <label class="check-toggle"><input id="shift-cyst-check" type="checkbox" checked /> Tumor Cyst / Ventricle Decompressed (+2.8 mm)</label>
+              <label class="check-toggle"><input id="shift-mannitol-check" type="checkbox" /> Mannitol / Hyperosmolar (+1.2 mm)</label>
+            </div>
+
+            <div class="grid-3">
+              <div class="field-group">
+                <label for="shift-nav-x" class="field-label">Pre-Op Nav X (mm)</label>
+                <input id="shift-nav-x" class="input-control" type="number" min="-80" max="80" step="1" value="-28" />
+              </div>
+              <div class="field-group">
+                <label for="shift-nav-y" class="field-label">Pre-Op Nav Y (mm)</label>
+                <input id="shift-nav-y" class="input-control" type="number" min="-100" max="100" step="1" value="18" />
+              </div>
+              <div class="field-group">
+                <label for="shift-nav-z" class="field-label">Pre-Op Nav Z (mm)</label>
+                <input id="shift-nav-z" class="input-control" type="number" min="-60" max="70" step="1" value="32" />
+              </div>
+            </div>
+
+            <div id="shift-result-alert" class="alert-box"></div>
+            <div id="shift-vector-code" class="code-summary"></div>
+          </div>
+
+          <!-- WHO CNS5 &amp; RANO-Resect Outcome Calculator -->
+          <div class="section-card stack-sm">
+            <h3>WHO CNS5 (Louis 2021) &amp; RANO-Resect Class 1–4 (Karschnia 2023, PMID 35961053 / 37253096)</h3>
+            <div class="field-group">
+              <label for="rano-who-select" class="field-label">WHO CNS5 Integrated Entity (PMID 34185076)</label>
+              <select id="rano-who-select" class="select-control"></select>
+            </div>
+
+            <div class="grid-2">
+              <div class="field-group">
+                <label for="rano-pre-ce" class="field-label">Pre-Op CE Volume (cm³)</label>
+                <input id="rano-pre-ce" class="input-control" type="number" min="0" max="200" step="0.5" value="32.0" />
+              </div>
+              <div class="field-group">
+                <label for="rano-res-ce" class="field-label">Post-Op Residual CE Volume (cm³)</label>
+                <input id="rano-res-ce" class="input-control" type="number" min="0" max="200" step="0.1" value="0.0" />
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="field-group">
+                <label for="rano-pre-nonce" class="field-label">Pre-Op Non-CE FLAIR Volume (cm³)</label>
+                <input id="rano-pre-nonce" class="input-control" type="number" min="0" max="250" step="0.5" value="44.0" />
+              </div>
+              <div class="field-group">
+                <label for="rano-res-nonce" class="field-label">Post-Op Residual Non-CE Volume (cm³)</label>
+                <input id="rano-res-nonce" class="input-control" type="number" min="0" max="250" step="0.5" value="4.2" />
+              </div>
+            </div>
+
+            <label class="check-toggle"><input id="rano-biopsy-check" type="checkbox" /> Diagnostic Biopsy Only (No Macroscopic Reduction)</label>
+
+            <div id="rano-class-alert" class="alert-box"></div>
+            <div id="rano-metrics-code" class="code-summary"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Verified Clinical Evidence Band -->
+      <section id="references-section" class="references-band" aria-labelledby="refs-heading">
+        <h2 id="refs-heading" style="margin-top:0;">Verified Peer-Reviewed Evidence Base (6 NCBI PubMed Citations)</h2>
+        <div id="references-grid" class="ref-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- B&amp;W Printable MDT / OR Summary Card (@media print) -->
+  <section id="printable-report" aria-label="Printable Neuro-Oncology MDT and OR Summary Card"></section>
+
+  <!-- Footer -->
+  <footer class="portal-footer no-print">
+    <div class="container">
+      <strong>OpenNeuroOnc — Non-SaMD Educational &amp; Open-Science Surgical Neuro-Oncology Co-Pilot</strong> ·
+      Part of <a href="https://prazg.github.io/" target="_blank" rel="noopener noreferrer" style="color:var(--accent-cyan);">prazg.github.io</a> ·
+      MIT License © 2026 Dr Prajwal Ghimire · Zero external CDNs · Zero patient data stored or transmitted.
+    </div>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

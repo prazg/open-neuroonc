@@ -1,0 +1,20 @@
+{
+  "name": "OpenNeuroOnc — Neuro-Oncology Co-Pilot, TRAMs, SRS V12Gy & 5-ALA RANO-Resect",
+  "short_name": "OpenNeuroOnc",
+  "description": "Zero-build, zero-PHI, offline-first GitHub Pages PWA for TRAMs contrast-clearance MRI subtraction & biopsy targeting, Molecular DS-GPA & Brain Metastasis Velocity, multi-target SRS V12Gy dose-bridging planning, 5-ALA PpIX ratiometric margin classification, brain-shift compensation, and WHO CNS5 RANO-Resect assessment.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#070d18",
+  "theme_color": "#070d18",
+  "categories": ["medical", "education", "utilities"],
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
