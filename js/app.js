@@ -816,7 +816,7 @@ function init() {
   // Offline Service Worker registration
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js').catch(() => {
+      navigator.serviceWorker.register('./sw.js').then(attachSwUpdateToast).catch(() => {
         // Ignore registration errors in isolated contexts
       });
     });
@@ -827,4 +827,43 @@ if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', init);
 } else {
   init();
+}
+
+function attachSwUpdateToast(reg) {
+  if (!reg) return;
+  const showBanner = (worker) => {
+    if (document.querySelector('[data-sw-update-toast]')) return;
+    const bar = document.createElement('div');
+    bar.setAttribute('data-sw-update-toast', '1');
+    bar.setAttribute('role', 'status');
+    bar.setAttribute('aria-live', 'polite');
+    bar.style.cssText = 'position:fixed;right:1rem;bottom:1rem;z-index:9999;display:flex;align-items:center;gap:0.6rem;padding:0.65rem 0.9rem;border-radius:10px;background:#0f172a;color:#f8fafc;border:1px solid #38bdf8;box-shadow:0 8px 24px rgba(0,0,0,0.4);font-size:0.84rem;';
+    const msg = document.createElement('span');
+    msg.textContent = 'New offline update ready.';
+    const reloadBtn = document.createElement('button');
+    reloadBtn.type = 'button';
+    reloadBtn.textContent = 'Reload';
+    reloadBtn.style.cssText = 'padding:0.3rem 0.65rem;border-radius:6px;border:0;background:#38bdf8;color:#061320;font-weight:700;cursor:pointer;';
+    reloadBtn.addEventListener('click', () => {
+      if (worker) worker.postMessage({ type: 'SKIP_WAITING' });
+      window.location.reload();
+    });
+    const dismissBtn = document.createElement('button');
+    dismissBtn.type = 'button';
+    dismissBtn.textContent = 'Later';
+    dismissBtn.style.cssText = 'padding:0.3rem 0.5rem;border-radius:6px;border:1px solid #475569;background:transparent;color:#cbd5e1;cursor:pointer;';
+    dismissBtn.addEventListener('click', () => bar.remove());
+    bar.append(msg, reloadBtn, dismissBtn);
+    document.body.appendChild(bar);
+  };
+  if (reg.waiting && navigator.serviceWorker.controller) showBanner(reg.waiting);
+  reg.addEventListener('updatefound', () => {
+    const nw = reg.installing;
+    if (!nw) return;
+    nw.addEventListener('statechange', () => {
+      if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+        showBanner(nw);
+      }
+    });
+  });
 }
