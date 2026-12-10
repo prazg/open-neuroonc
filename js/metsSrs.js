@@ -233,19 +233,27 @@ function sphereOverlapVolumeCm3(r1Cm, r2Cm, distCm) {
 }
 
 /**
- * Analytical Multi-Target SRS V12Gy, Dose-Bridging & Surgical Decompression Analyzer.
+ * Analytical Multi-Target SRS / fSRS Radionecrosis Shell (V12Gy for 1-fx, V18Gy for 3-fx, V20Gy for 5-fx),
+ * Dose-Bridging & Surgical Decompression Analyzer (Minniti 2016 / HyTEC Milano 2021).
  */
 export function analyzeMultiLesionSrs(lesions = [], fractionCount = 1) {
   const fx = Math.max(1, Math.round(Number(fractionCount) || 1));
+  // Fraction-specific normal-brain radionecrosis isodose reference (Gy) & tolerance volume (cm³)
+  const refIsoGy = fx === 1 ? 12 : fx <= 3 ? 18 : 20;
+  const volumeLimitCm3 = fx === 1 ? 10.0 : fx <= 3 ? 20.0 : 25.0;
+  const metricLabel = fx === 1 ? 'V12Gy' : fx <= 3 ? 'V18Gy (3-fx)' : `V20Gy (${fx}-fx)`;
+
   const items = lesions.map((l, idx) => {
     const dMm = Math.max(2, Number(l.diameterMm) || 10);
     const rMm = dMm / 2;
     const rxGy = Math.max(10, Number(l.rxGy) || 20);
+    // When clinician switches single-fx preset (18-22 Gy) to 3-fx or 5-fx without retyping Rx, scale to standard fSRS Rx (27 / 30 Gy)
+    const effectiveRxGy = fx === 1 ? rxGy : rxGy < refIsoGy + 2 ? (fx <= 3 ? 27 : 30) : rxGy;
     const edemaMm = Math.max(0, Number(l.edemaMm) || 0);
     const gtvCm3 = (4 / 3) * Math.PI * Math.pow(rMm / 10, 3);
 
-    // Analytical 12 Gy isodose shell radius for single-fraction SRS steep gradient kernel (p ~ 2.15)
-    const r12Mm = rMm * Math.pow(Math.max(12.2, rxGy) / 12, 1 / 2.15) + 0.8;
+    // Analytical reference isodose shell radius for SRS/fSRS steep gradient kernel (p ~ 2.15)
+    const r12Mm = rMm * Math.pow(Math.max(refIsoGy + 0.5, effectiveRxGy) / refIsoGy, 1 / 2.15) + 0.8;
     const v12TotalCm3 = (4 / 3) * Math.PI * Math.pow(r12Mm / 10, 3);
     const v12NormalBrainCm3 = Math.max(0, v12TotalCm3 - gtvCm3);
 
@@ -258,6 +266,7 @@ export function analyzeMultiLesionSrs(lesions = [], fractionCount = 1) {
       ...l,
       index: idx + 1,
       diameterMm: dMm,
+      effectiveRxGy,
       rMm,
       r12Mm: Number(r12Mm.toFixed(1)),
       gtvCm3: Number(gtvCm3.toFixed(2)),
@@ -268,7 +277,7 @@ export function analyzeMultiLesionSrs(lesions = [], fractionCount = 1) {
     };
   });
 
-  // Check pairwise 3D Euclidean distances & 12 Gy shell bridging
+  // Check pairwise 3D Euclidean distances & reference-isodose shell bridging
   const bridgingPairs = [];
   let overlapCorrectionCm3 = 0;
   for (let i = 0; i < items.length; i += 1) {
@@ -297,12 +306,14 @@ export function analyzeMultiLesionSrs(lesions = [], fractionCount = 1) {
   const totalGtvCm3 = items.reduce((acc, l) => acc + l.gtvCm3, 0);
   const surgicalCandidates = items.filter((l) => l.surgicalFlag);
 
-  const v12Exceeded = netCumulativeV12Cm3 > 10.0;
+  const v12Exceeded = netCumulativeV12Cm3 > volumeLimitCm3;
   const hasBridging = bridgingPairs.length > 0;
 
   let planSeverity = 'ok';
   let planBanner =
-    'Single-fraction SRS V12Gy constraint satisfied (<= 10.0 cm³ normal brain, no 12 Gy dose bridging).';
+    fx === 1
+      ? `Single-fraction SRS V12Gy constraint satisfied (${netCumulativeV12Cm3.toFixed(2)} <= ${volumeLimitCm3.toFixed(1)} cm³ normal brain, no 12 Gy dose bridging).`
+      : `${fx}-Fraction fSRS ${metricLabel} constraint satisfied (${netCumulativeV12Cm3.toFixed(2)} <= ${volumeLimitCm3.toFixed(1)} cm³ normal brain, no ${refIsoGy} Gy dose bridging).`;
 
   if (surgicalCandidates.length > 0) {
     planSeverity = 'danger';
@@ -314,12 +325,17 @@ export function analyzeMultiLesionSrs(lesions = [], fractionCount = 1) {
     }): Single-fraction SRS carries high symptomatic radionecrosis risk — switch to Fractionated SRS (27 Gy / 3 fx or 30 Gy / 5 fx).`;
   } else if (fx > 1 && (v12Exceeded || hasBridging)) {
     planSeverity = 'warn';
-    planBanner = `MITIGATED BY ${fx}-FRACTION fSRS: Single-fraction V12Gy equivalent (${netCumulativeV12Cm3.toFixed(2)} cm³) exceeded 10 cm³, mitigated via hypofractionated ${fx}-fraction schedule; maintain conformal steep gradient.`;
+    planBanner = `${fx}-FRACTION fSRS CAUTION (${metricLabel} = ${netCumulativeV12Cm3.toFixed(2)} cm³ vs ${volumeLimitCm3.toFixed(1)} cm³ limit${
+      hasBridging ? `, ${bridgingPairs.length} bridging pair(s)` : ''
+    }): Consider 5-fraction schedule (30 Gy / 5 fx), staged SRS, or surgical resection of dominant lesion.`;
   }
 
   return {
     lesions: items,
     fractionCount: fx,
+    refIsoGy,
+    metricLabel,
+    volumeLimitCm3,
     totalGtvCm3: Number(totalGtvCm3.toFixed(2)),
     rawCumulativeV12Cm3: Number(rawCumulativeV12Cm3.toFixed(2)),
     netCumulativeV12Cm3: Number(netCumulativeV12Cm3.toFixed(2)),

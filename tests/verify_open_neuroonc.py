@@ -577,6 +577,15 @@ def main() -> int:
         "Printable report wiring incomplete",
     )
 
+    check(
+        "refIsoGy = fx === 1 ? 12 : fx <= 3 ? 18 : 20" in mets_src
+        and "volumeLimitCm3 = fx === 1 ? 10.0 : fx <= 3 ? 20.0 : 25.0" in mets_src
+        and "V18Gy (3-fx)" in mets_src
+        and "metricLabel" in app_src,
+        "Fraction-aware SRS/fSRS radionecrosis shell model (1-fx V12Gy, 3-fx V18Gy, 5-fx V20Gy) verified",
+        "Fractionated SRS still uses single-fraction V12Gy formula",
+    )
+
     print("\n" + "=" * 76)
     if failures:
         print(f"VERIFICATION FAILED: {len(failures)} check(s) failed, {passed} passed.")

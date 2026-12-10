@@ -297,7 +297,7 @@ function updateSrsPlannerUi() {
 
   document.getElementById('srs-count-val').textContent = String(plan.lesions.length);
   document.getElementById('srs-gtv-val').textContent = `${plan.totalGtvCm3} cm³`;
-  document.getElementById('srs-v12-val').textContent = `${plan.netCumulativeV12Cm3} cm³`;
+  document.getElementById('srs-v12-val').textContent = `${plan.netCumulativeV12Cm3} cm³ (${plan.metricLabel})`;
   document.getElementById('srs-bridge-val').textContent = String(plan.bridgingPairs.length);
 
   const alertBox = document.getElementById('srs-plan-alert');
